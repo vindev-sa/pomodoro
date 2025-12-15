@@ -8,5 +8,8 @@
     "start": "node index"
   },
   "author": "Alvaro Alves",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }
