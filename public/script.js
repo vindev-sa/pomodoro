@@ -13,6 +13,7 @@ let workSessions = 0;
 const timeEl = document.getElementById('time');
 const modeEl = document.getElementById('mode');
 const playPauseBtn = document.getElementById('playPause');
+const playPauseIcon = document.getElementById('playPauseIcon');
 const resetBtn = document.getElementById('reset');
 const skipBtn = document.getElementById('skip');
 const circleEl = document.getElementById('circle');
@@ -54,7 +55,7 @@ function updateUI() {
   timeEl.textContent = formatTime(remaining);
   document.title = `${formatTime(remaining)} - Tempo restante`;
   modeEl.textContent = mode === 'work' ? 'Work' : mode === 'longBreak' ? 'Pausa Longa' : 'Pausa';
-  playPauseBtn.src = running
+  playPauseIcon.src = running
   ? 'public/assets/timer_pause.svg'
   : remaining === (mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS)
   ? 'public/assets/timer_play.svg'
@@ -272,6 +273,7 @@ function updateChart() {
 }
 
 function init() {
+  // debugger
   if (Notification.permission !== 'granted' && Notification.permission !== 'denied')
     Notification.requestPermission();
   const acts = loadActivities();
