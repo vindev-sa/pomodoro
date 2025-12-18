@@ -18,7 +18,6 @@ const resetBtn = document.getElementById('reset');
 const skipBtn = document.getElementById('skip');
 const circleEl = document.getElementById('circle');
 const completedCountEl = document.getElementById('completedCount');
-// const viewLogBtn = document.getElementById('viewLog');
 const clearLogBtn = document.getElementById('clearLog');
 const logEl = document.getElementById('log');
 const soundEl = document.getElementById('sound');
@@ -60,11 +59,6 @@ function updateUI() {
   : remaining === (mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS)
   ? 'static/assets/timer_play.svg'
   : 'static/assets/timer_pause.svg';
-  /* playPauseBtn.textContent = running
-    ? 'timer_pause'
-    : remaining === (mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS)
-    ? 'timer_play'
-    : 'timer_pause'; */
   completedCountEl.textContent = completedCount;
 
   const total = mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS;
@@ -208,13 +202,6 @@ skipBtn.onclick = () => {
   updateUI();
 };
 
-/*
-viewLogBtn.onclick = () => {
-  logEl.hidden = !logEl.hidden;
-  viewLogBtn.textContent = logEl.hidden ? 'Ver registro' : 'Esconder Registro';
-  if (!logEl.hidden) renderLog();
-};
-*/
 clearLogBtn.onclick = () => {
   if (confirm('Deseja apagar todos os registros?')) clearActivities();
 };
@@ -273,11 +260,11 @@ function updateChart() {
 }
 
 function init() {
-  // debugger
   if (Notification.permission !== 'granted' && Notification.permission !== 'denied')
     Notification.requestPermission();
   const acts = loadActivities();
   completedCount = acts.filter((a) => a.type === 'work').length;
+  
   updateUI();
   renderLog();
   updateChart();
