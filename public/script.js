@@ -1,5 +1,7 @@
-let WORK_SECONDS = 25 * 60;
-let BREAK_SECONDS = 5 * 60;
+let WORK_MIN = 25;
+let PAUSE_MIN = 5;
+let WORK_SECONDS = WORK_MIN * 60;
+let BREAK_SECONDS = PAUSE_MIN * 60;
 const LONG_BREAK_SECONDS = 15 * 60;
 const STORAGE_KEY = 'pomodoro_activities_v5';
 
@@ -238,6 +240,12 @@ function importCSV(file) {
     alert('CSV carregado com sucesso.');
   };
   reader.readAsText(file);
+}
+
+workInput.onchange = () => {
+  WORK_MIN = workInput.value;
+  WORK_SECONDS = WORK_MIN * 60;
+  resetTimer();
 }
 
 downloadCSVBtn.onclick = exportCSV;
