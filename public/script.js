@@ -56,10 +56,10 @@ function updateUI() {
   document.title = `${formatTime(remaining)} - Tempo restante`;
   modeEl.textContent = mode === 'work' ? 'Work' : mode === 'longBreak' ? 'Pausa Longa' : 'Pausa';
   playPauseIcon.src = running
-  ? 'public/assets/timer_pause.svg'
+  ? 'static/assets/timer_pause.svg'
   : remaining === (mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS)
-  ? 'public/assets/timer_play.svg'
-  : 'public/assets/timer_pause.svg';
+  ? 'static/assets/timer_play.svg'
+  : 'static/assets/timer_pause.svg';
   /* playPauseBtn.textContent = running
     ? 'timer_pause'
     : remaining === (mode === 'work' ? WORK_SECONDS : mode === 'longBreak' ? LONG_BREAK_SECONDS : BREAK_SECONDS)
